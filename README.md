@@ -4,20 +4,44 @@ This coursework project trains and evaluates a Random Forest to classify CIC-IDS
 
 ## 1. Clone and install
 
-The reference run used **64-bit CPython 3.11.5 on Windows**. Use Python 3.11 for the closest reproduction and allow at least **8 GB of free disk space** for the CSVs, environment, and generated files.
+Install **64-bit CPython 3.11.5** to match the Windows reference run. The commands below use the Python 3.11 installation on your machine to create the virtual environment. Allow at least **8 GB of free disk space** for the CSVs, environment, and generated files.
 
-In PowerShell:
+Clone the repository and enter its folder.
 
-```powershell
+```sh
 git clone https://github.com/Lam44100/ATCS-CIC-IDS2017.git
-Set-Location ATCS-CIC-IDS2017
-py -3.11 -m venv .venv
-$python = '.\.venv\Scripts\python.exe'
-& $python -m pip install -r requirements.txt -c constraints.txt
-& $python -m pip check
+cd ATCS-CIC-IDS2017
 ```
 
-On macOS or Linux, run `python3.11 -m venv .venv` after cloning and entering the repository. In the commands below, replace `& $python` with `./.venv/bin/python`. Use the same interpreter to run `-m pip install -r requirements.txt -c constraints.txt` and `-m pip check`. The reference run was verified on Windows.
+**Windows PowerShell**
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Once the prompt shows `(.venv)`, install and check the dependencies.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+**macOS or Linux (Bash or Zsh)**
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+```
+
+Once the prompt shows `(.venv)`, install and check the dependencies.
+
+```sh
+./.venv/bin/python -m pip install -r requirements.txt -c constraints.txt
+./.venv/bin/python -m pip check
+```
+
+The install commands point directly to the Python executable inside `.venv`, so packages go into the project environment. Use the same terminal for the steps below. If you open a new terminal, return to the repository folder and run the activation command again.
 
 ## 2. Get the dataset
 
@@ -29,13 +53,13 @@ The eight raw CSVs are about **885 MB** in total. GitHub handles the code and do
 For the automatic download:
 
 ```powershell
-& $python ./dataset/prepare.py --download
+python ./dataset/prepare.py --download
 ```
 
 For files you copied or extracted yourself:
 
 ```powershell
-& $python ./dataset/prepare.py
+python ./dataset/prepare.py
 ```
 
 Continue when you see `All 8 CSVs match the reference dataset.` If a checksum fails, move the mismatched file out of `dataset/raw/` and rerun the download. The verifier leaves existing files in place.
@@ -45,12 +69,12 @@ Continue when you see `All 8 CSVs match the reference dataset.` If a checksum fa
 Run from the repository root. Keep a single pair of quotes around filenames with spaces. If a step reports an error, fix it before starting the next step.
 
 ```powershell
-& $python './scripts/3.1 load.py'
-& $python './scripts/3.2 Combine.py'
-& $python './scripts/3.3 Data Cleaning.py'
-& $python './scripts/3.4 Feature Preparation.py'
-& $python './scripts/3.5 Random Forest Model Training.py'
-& $python './scripts/3.6 Model Evaluation.py'
+python './scripts/3.1 load.py'
+python './scripts/3.2 Combine.py'
+python './scripts/3.3 Data Cleaning.py'
+python './scripts/3.4 Feature Preparation.py'
+python './scripts/3.5 Random Forest Model Training.py'
+python './scripts/3.6 Model Evaluation.py'
 ```
 
 | Stage | What to expect |
